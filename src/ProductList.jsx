@@ -248,10 +248,10 @@ function ProductList({ onHomeClick }) {
         setShowCart(false); // Hide the cart when navigating to About Us
     };
 
-    const handleContinueShopping = (e) => {
-        e.preventDefault();
-        setShowCart(false);
-    };
+    const handleContinueShopping = () => {
+    setShowCart(false);
+    setShowPlants(true);
+};
     return (
         <div>
             <div className="navbar" style={styleObj}>
@@ -305,7 +305,7 @@ function ProductList({ onHomeClick }) {
 
 
                 </div>
-            ) : (
+            ) : {showCart && (
                 <CartItem onContinueShopping={handleContinueShopping} />
             )}
         </div>
