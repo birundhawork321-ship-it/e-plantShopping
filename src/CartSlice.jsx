@@ -4,10 +4,12 @@ export const CartSlice = createSlice({
   name: 'cart',
 
   initialState: {
-    items: []
+    items: [],
   },
 
   reducers: {
+
+    // Add a plant to the cart
     addItem: (state, action) => {
       const { name, image, cost } = action.payload;
 
@@ -27,6 +29,7 @@ export const CartSlice = createSlice({
       }
     },
 
+    // Increase quantity
     incrementQuantity: (state, action) => {
       const item = state.items.find(
         item => item.name === action.payload
@@ -37,6 +40,7 @@ export const CartSlice = createSlice({
       }
     },
 
+    // Decrease quantity
     decrementQuantity: (state, action) => {
       const item = state.items.find(
         item => item.name === action.payload
@@ -47,19 +51,37 @@ export const CartSlice = createSlice({
       }
     },
 
+    // Remove a plant completely
     removeItem: (state, action) => {
       state.items = state.items.filter(
         item => item.name !== action.payload
       );
+    },
+
+    // Update plant quantity
+    updateQuantity: (state, action) => {
+      const { name, quantity } = action.payload;
+
+      const itemToUpdate = state.items.find(
+        item => item.name === name
+      );
+
+      if (itemToUpdate && Number.isInteger(quantity) && quantity >= 1) {
+        itemToUpdate.quantity = quantity;
+      }
     }
+
   }
 });
 
+// Export Redux actions
 export const {
   addItem,
   incrementQuantity,
   decrementQuantity,
-  removeItem
+  removeItem,
+  updateQuantity
 } = CartSlice.actions;
 
+// Export reducer
 export default CartSlice.reducer;
