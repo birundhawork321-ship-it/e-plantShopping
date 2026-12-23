@@ -1,5 +1,4 @@
-import React from 'react';
-import React from 'react';
+mport React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 
 import {
@@ -8,26 +7,37 @@ import {
   removeItem
 } from './CartSlice';
 
+import './CartItem.css';
+
 const CartItem = ({ onContinueShopping }) => {
 
   const cart = useSelector((state) => state.cart.items);
   const dispatch = useDispatch();
 
-  // Convert price into a number
+  // Convert plant cost to a number
   const getPrice = (cost) => {
     return Number(String(cost).replace(/[$,]/g, '')) || 0;
   };
 
-  // Calculate subtotal for one plant
+  // Calculate total amount for all products
+  const calculateTotalAmount = () => {
+    return cart.reduce((total, item) => {
+      return total + getPrice(item.cost) * item.quantity;
+    }, 0);
+  };
+
+  // Calculate subtotal for each plant
   const calculateTotalCost = (item) => {
     return getPrice(item.cost) * item.quantity;
   };
 
-  // Calculate total amount for all plants
-  const calculateTotalAmount = () => {
-    return cart.reduce((total, item) => {
-      return total + calculateTotalCost(item);
-    }, 0);
+  // Continue shopping
+  const handleContinueShopping = (e) => {
+    e.preventDefault();
+
+    if (onContinueShopping) {
+      onContinueShopping();
+    }
   };
 
   // Increase quantity
@@ -37,21 +47,14 @@ const CartItem = ({ onContinueShopping }) => {
 
   // Decrease quantity
   const handleDecrement = (item) => {
-    dispatch(decrementQuantity(item.name));
+    if (item.quantity > 1) {
+      dispatch(decrementQuantity(item.name));
+    }
   };
 
-  // Remove plant completely
+  // Remove plant from cart
   const handleRemove = (item) => {
     dispatch(removeItem(item.name));
-  };
-
-  // Return to shopping page
-  const handleContinueShopping = (e) => {
-    e.preventDefault();
-
-    if (onContinueShopping) {
-      onContinueShopping();
-    }
   };
 
   return (
@@ -122,6 +125,11 @@ const CartItem = ({ onContinueShopping }) => {
         ))}
       </div>
 
+      <div
+        style={{ marginTop: '20px', color: 'black' }}
+        className="total_cart_amount"
+      ></div>
+
       <div className="continue_shopping_btn">
 
         <button
@@ -137,7 +145,6 @@ const CartItem = ({ onContinueShopping }) => {
         <button
           type="button"
           className="get-started-button1"
-          onClick={() => alert('Checkout coming soon!')}
         >
           Checkout
         </button>
