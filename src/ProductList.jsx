@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import './ProductList.css'
 import CartItem from './CartItem';
+import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { addItem } from './CartSlice';
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
+    const dispatch = useDispatch();
     const [addedToCart, setAddedToCart] = useState({});
     const plantsArray = [
         {
@@ -252,6 +256,14 @@ function ProductList({ onHomeClick }) {
     setShowCart(false);
     setShowPlants(true);
 };
+    const handleAddToCart = (plant) => {
+  dispatch(addItem(plant));
+
+  setAddedToCart((prevState) => ({
+    ...prevState,
+    [plant.name]: true
+  }));
+};
     return (
         <div>
             <div className="navbar" style={styleObj}>
@@ -291,7 +303,7 @@ function ProductList({ onHomeClick }) {
           {/* Display other plant details like description and cost */}
           <div className="product-description">{plant.description}</div> {/* Display plant description */}
           <div className="product-cost">${plant.cost}</div> {/* Display plant cost */}
-          <button
+          <button type="button"
             className="product-button"
             onClick={() => handleAddToCart(plant)} // Handle adding plant to cart
           >
