@@ -1,4 +1,4 @@
-mport React from 'react';
+import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 
 import {
@@ -56,7 +56,9 @@ const CartItem = ({ onContinueShopping }) => {
   const handleRemove = (item) => {
     dispatch(removeItem(item.name));
   };
-
+const handleCheckout = () => {
+  alert("Coming Soon!");
+};
   return (
     <div className="cart-container">
 
@@ -145,6 +147,7 @@ const CartItem = ({ onContinueShopping }) => {
         <button
           type="button"
           className="get-started-button1"
+           onClick={handleCheckout}
         >
           Checkout
         </button>
